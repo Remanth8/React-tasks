@@ -1,0 +1,122 @@
+body {
+  margin: 0;
+  background: #000;
+}
+
+.mv-page {
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.mv-row {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: center;
+  column-gap: 40px;                  /* gap between left and right cards */
+  row-gap: 50px;                     /* gap between top and bottom rows */
+  padding: 30px 0 20px;
+}
+
+.mv-item {
+  animation: mv-rise 0.7s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+
+.mv-card {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1),
+              box-shadow 0.5s ease,
+              border-color 0.5s ease;
+}
+
+.mv-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+/* number: TOP-left, so it never touches the name/rating */
+.mv-num {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  z-index: 2;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 0.8;
+  color: rgba(0, 0, 0, 0.5);
+  -webkit-text-stroke: 2px #fff;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* small name + rating bar at the BOTTOM */
+.mv-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 24px 8px 8px;
+  text-align: center;
+  font-family: "Lucida Handwriting", cursive;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.4s ease;
+}
+
+.mv-name {
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mv-rating {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #ddd;
+}
+
+/* HOVER */
+.mv-item:hover .mv-card {
+  transform: translateY(-8px) scale(1.05);
+  border-color: red;
+  box-shadow: 0 0 20px 4px gray;
+}
+.mv-item:hover .mv-card img { transform: scale(1.08); }
+.mv-item:hover .mv-info     { transform: none; opacity: 1; }
+
+@keyframes mv-rise {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1250px) {
+  .mv-row  { column-gap: 25px; }
+  .mv-num  { font-size: 50px; }
+  .mv-card { width: 150px; }
+}
+
+@media (max-width: 800px) {
+  .mv-row { grid-template-columns: repeat(2, max-content); }
+}
+
+@media (max-width: 480px) {
+  .mv-num  { font-size: 40px; -webkit-text-stroke-width: 1.5px; }
+  .mv-card { width: 120px; }
+}
