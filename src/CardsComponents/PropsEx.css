@@ -14,8 +14,8 @@ body {
   display: grid;
   grid-template-columns: repeat(4, max-content);
   justify-content: center;
-  column-gap: 40px;                  /* gap between left and right cards */
-  row-gap: 50px;                     /* gap between top and bottom rows */
+  column-gap: 40px;                  
+  row-gap: 50px;                     
   padding: 30px 0 20px;
 }
 
@@ -45,7 +45,6 @@ body {
   transition: transform 0.8s cubic-bezier(.2,.8,.2,1);
 }
 
-/* number: TOP-left, so it never touches the name/rating */
 .mv-num {
   position: absolute;
   left: 10px;
@@ -61,7 +60,7 @@ body {
   pointer-events: none;
 }
 
-/* small name + rating bar at the BOTTOM */
+
 .mv-info {
   position: absolute;
   left: 0;

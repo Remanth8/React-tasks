@@ -5,7 +5,6 @@ import "./StateEx.css";
 export default class StateEx extends Component {
   constructor(props) {
     super(props);
-
     this.state = {
       count: 0,
     };
